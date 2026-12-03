@@ -980,7 +980,7 @@ const cInfo = h => h.count ? { unit:h.count.unit, target:h.count.target, per:'da
 const unitTxt = u => u === 'min' ? 'min' : (u || 'times');
 const MILES_DEF = { streak:[7,30,100], totals:[10,25,50,100], weeks:[2,4,8,12] };
 const mil = k => (state.settings.miles && state.settings.miles[k]) || MILES_DEF[k];
-function defaultState(){ return { v:7, rev:0, start:S.ds(new Date()), settings:{ theme:'system', accent:ACCENTS[0], goal:80, includeBonus:false, showPts:true, catHeads:{}, catColors:{}, dayMiles:[3,7,30,100], boardView:'week', miles:clone(MILES_DEF) }, habits:clone(DEFAULT_HABITS), log:{} }; }
+function defaultState(){ return { v:7, rev:0, start:S.ds(new Date()), settings:{ theme:'system', accent:ACCENTS[0], goal:80, includeBonus:false, showPts:true, catHeads:{}, catColors:{}, dayMiles:[3,7,30,100], boardView:'week', miles:clone(MILES_DEF) }, habits:[], log:{} }; }
 
 // Older saved data is carried over. v1: prayers merge into the Prayers cell. v2: adds the history start date and the Tuesday and Wednesday lecture timetable.
 function normalize(o){
@@ -1986,7 +1986,7 @@ function boardHTML(wk, d){
     if(it.head) body += `<tr class="catrow"><td colspan="${days.length + 1}">${grpHead(it.head, it.cnt, it.folded)}</td></tr>`;
     else body += rowsHTML(it.h, days, wk);
   });
-  if(!body) body = `<tr><td colspan="${days.length + 1}" class="hint" style="padding:14px">Nothing in this group.</td></tr>`;
+  if(!body) body = `<tr><td colspan="${days.length + 1}" class="hint" style="padding:14px">${state.habits.filter(liveH).length ? 'Nothing in this group.' : 'No habits yet. Tap the + button to add your first one.'}</td></tr>`;
   const ttl = `${first.getDate()} ${MON_NAMES[first.getMonth()]} \u2013 ${last.getDate()} ${MON_NAMES[last.getMonth()]}`, inWk = days.includes(TODAY);
   return `<section class="board" aria-label="Week board">
     <div class="boardhead"><h2>${ttl}</h2>${inWk ? `<span class="tchip2">Today \u00b7 ${fmtDay(TODAY)}</span>` : ''}${viewSwitch()}
