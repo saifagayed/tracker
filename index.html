@@ -1809,7 +1809,8 @@ function kidCell(h, k, x){
 
 const catOf = h => h.cat || 'General';
 const liveH = h => !h.archivedFrom || h.archivedFrom > TODAY;
-const boardToday = () => state.settings.boardView === 'today';
+let bvSess = 'today';
+const boardToday = () => bvSess === 'today';
 const goalDays = (h, d, wk) => S.period(h, d, TODAY).days;
 const perLbl = p => p === 'year' ? 'yr' : p === 'month' ? 'mo' : 'wk';
 function flameHTML(n, dim){ return n >= 1 ? `<span class="fl${dim ? ' dim' : ''}" title="${n}-day streak" aria-label="${n}-day streak">🔥${n}</span>` : ''; }
@@ -3371,7 +3372,7 @@ document.addEventListener('click', ev => {
     case 'addcatok': { const v = ((document.getElementById('a-cat') || {}).value || '').trim(); addKeep(); if(v){ ui.sheet.cat = v; ui.sheet.newcat = ''; ui.sheet.addingCat = false; } renderSheet(); break; }
     case 'skipmode': ui.skipMode = !ui.skipMode; ui.skipTick = false; render(); break;
     case 'skiptick': ui.skipTick = t.dataset.v === 'tick'; render(); break;
-    case 'bview': mutate(s => { s.settings.boardView = ['today', 'week'].includes(t.dataset.v) ? t.dataset.v : 'week'; }, false); break;
+    case 'bview': bvSess = t.dataset.v === 'today' ? 'today' : 'week'; mutate(s => { s.settings.boardView = ['today', 'week'].includes(t.dataset.v) ? t.dataset.v : 'week'; }, false); break;
     case 'addcat': { const v = id => (document.getElementById(id) || {}).value || ''; ui.sheet.name = v('a-name'); ui.sheet.pts = v('a-pts'); ui.sheet.newcat = ''; ui.sheet.cat = ui.sheet.cat === t.dataset.c2 ? '' : t.dataset.c2; renderSheet(); break; }
     case 'addgo': { addKeep(); if(ui.sheet.startOn && ui.sheet.endOn && ui.sheet.endOn < ui.sheet.startOn){ ui.sheet.mpage = 'dates'; renderSheet(); toast('The end is before the start'); break; } const sh = ui.sheet, v = id => ((document.getElementById(id) || {}).value || '').trim(), name = v('a-name') || (sh.name || '').trim() || 'New habit', cat = (sh.addingCat ? v('a-cat') : '') || sh.cat || 'General', pr = parseFloat(sh.pts), isCount = (sh.method || 'check') === 'count', pts = isCount ? 1 : pr;
       if(!sh.kindSet){ sh.ptsErr = true; sh.step = 1; sh.tpOpen = true; renderSheet(); toast('Choose the type first'); break; }
